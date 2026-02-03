@@ -1,26 +1,15 @@
-body {
-  font-family: Arial, sans-serif;
-  padding: 20px;
-  background: #f7f7f7;
-}
-
-header {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
+/* ------------------- Controls ------------------- */
 .controls {
   display: flex;
   justify-content: center;
   gap: 1rem;
-  flex-wrap: wrap;
   margin-bottom: 2rem;
 }
 
 .controls button {
-  padding: 8px 14px;
-  border: none;
+  padding: 0.5rem 1rem;
   border-radius: 8px;
+  border: none;
   background: #667eea;
   color: white;
   cursor: pointer;
@@ -30,10 +19,50 @@ header {
   background: #764ba2;
 }
 
+/* ------------------- Recipe Card ------------------- */
 .recipe-card {
   background: white;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 15px;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
 }
 
+/* ------------------- Toggle Buttons ------------------- */
+.toggle-btn {
+  margin: 0.5rem 0.5rem 0 0;
+  padding: 0.4rem 0.8rem;
+  background: #f97316;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ------------------- Expandable Sections ------------------- */
+.steps-container,
+.ingredients-container {
+  display: none;
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid #667eea;
+  background: #f9f9f9;
+}
+
+.steps-container.visible,
+.ingredients-container.visible {
+  display: block;
+}
+
+/* ------------------- Nested Steps ------------------- */
+.steps-container li {
+  margin: 5px 0;
+  position: relative;
+}
+
+.steps-container li::before {
+  content: "→";
+  position: absolute;
+  left: -1.2em;
+  color: #764ba2;
+}
